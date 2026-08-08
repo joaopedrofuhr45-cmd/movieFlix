@@ -11,7 +11,7 @@ import java.util.List;
 public record MovieResponse(
         String title,
         String description,
-        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/YYYY")
+        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
         LocalDate releaseDate,
         double rating,
         List<Long> categories,

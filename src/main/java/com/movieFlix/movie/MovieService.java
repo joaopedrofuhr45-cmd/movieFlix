@@ -2,7 +2,6 @@ package com.movieFlix.movie;
 
 import com.movieFlix.Streaming.EntityJpaStreaming;
 import com.movieFlix.category.CategoryEntityJpa;
-import com.movieFlix.movie.dto.response.MovieResponse;
 import com.movieFlix.movie.finders.FinderCategory;
 import com.movieFlix.movie.finders.FinderStreaming;
 import com.movieFlix.movie.persistencia.MovieEntityJpa;
@@ -45,6 +44,8 @@ public class MovieService {
 
             movie.setCategories(categories);
             movie.setStreamings(streamings);
+
+            movieRepository.save(movie);
         }
         return optionalMovie;
     }
@@ -52,7 +53,6 @@ public class MovieService {
     public List<MovieEntityJpa> findByCategories(Long categoryId){
         return movieRepository.findByCategoryId(categoryId);
     }
-
 
 
     public void  delete(Long id){

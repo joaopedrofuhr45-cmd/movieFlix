@@ -9,7 +9,7 @@ import java.util.List;
 @Builder
 public record MovieRequest(String title,
                            String descripition,
-                           @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/YYYY")
+                           @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
                            LocalDate realeseDate,
                            double rating,
                            List<Long> category,
