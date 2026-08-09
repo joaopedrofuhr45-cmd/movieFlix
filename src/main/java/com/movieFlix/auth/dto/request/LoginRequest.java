@@ -1,4 +1,12 @@
 package com.movieFlix.auth.dto.request;
 
-public record LoginRequest(String email, String password) {
+import jakarta.validation.constraints.NotBlank;
+
+public record LoginRequest(
+        @NotBlank(message = "Email é obrigatório")
+        String email,
+
+        @NotBlank(message = "Senha é obrigatória")
+        String password
+) {
 }

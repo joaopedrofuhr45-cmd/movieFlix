@@ -3,6 +3,7 @@ package com.movieFlix.category;
 import com.movieFlix.category.mapper.CategoryMapper;
 import com.movieFlix.category.dto.Request.CategoryRequest;
 import com.movieFlix.category.dto.Response.CategoryResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,7 +26,7 @@ public class CategoryController {
 
 
     @PostMapping
-    public ResponseEntity<CategoryResponse> create(@RequestBody CategoryRequest request) {
+    public ResponseEntity<CategoryResponse> create(@Valid @RequestBody CategoryRequest request) {
         CategoryEntityJpa categoryEntityJpa = CategoryMapper.toCategoryEntityJpa(request);
         CategoryEntityJpa savedCategory = categoryService.createCategory(categoryEntityJpa);
         return ResponseEntity.status(HttpStatus.CREATED).body(CategoryMapper.toCategoryResponse(savedCategory));

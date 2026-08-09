@@ -8,6 +8,7 @@ import com.movieFlix.movie.finders.FinderCategory;
 import com.movieFlix.movie.finders.FinderStreaming;
 import com.movieFlix.movie.mapper.MovieMapper;
 import com.movieFlix.movie.persistencia.MovieEntityJpa;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,7 +26,7 @@ public class MovieController {
     private final FinderStreaming finderStreaming;
 
     @PostMapping("saver")
-    public ResponseEntity<MovieResponse> Create(@RequestBody MovieRequest movieRequest) {
+    public ResponseEntity<MovieResponse> Create(@Valid @RequestBody MovieRequest movieRequest) {
         List<CategoryEntityJpa> categories = finderCategory.findAllById(movieRequest.category());
         List<EntityJpaStreaming> streamings = finderStreaming.findAllStreamingId(movieRequest.streaming());
 
@@ -44,7 +45,7 @@ public class MovieController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<MovieResponse> updateMovie(
+    public ResponseEntity<MovieResponse> updateMovie(@Valid
             @PathVariable Long id,
             @RequestBody MovieRequest movieRequest) {
         MovieEntityJpa movieEntityJpa = MovieMapper.toEntityJpa(movieRequest);

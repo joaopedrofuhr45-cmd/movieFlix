@@ -3,6 +3,7 @@ package com.movieFlix.Streaming;
 import com.movieFlix.Streaming.dto.request.StreamingRequest;
 import com.movieFlix.Streaming.dto.response.StreamingResponse;
 import com.movieFlix.Streaming.mapper.StreamingMapper;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,7 +23,7 @@ public class StreamingController {
     }
 
     @PostMapping
-    public ResponseEntity<StreamingResponse> create(@RequestBody StreamingRequest request) {
+    public ResponseEntity<StreamingResponse> create(@Valid @RequestBody StreamingRequest request) {
         EntityJpaStreaming entityJpaStreaming = StreamingMapper.toEntityJpaStreaming(request);
         EntityJpaStreaming savedStreaming = streamingService.createStreaming(entityJpaStreaming);
         return ResponseEntity.status(HttpStatus.CREATED).body(StreamingMapper.toStreamingResponse(savedStreaming));

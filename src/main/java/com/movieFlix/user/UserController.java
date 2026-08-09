@@ -3,6 +3,7 @@ package com.movieFlix.user;
 import com.movieFlix.user.dto.request.UserRequest;
 import com.movieFlix.user.dto.response.UserResponse;
 import com.movieFlix.user.mapper.UserMapper;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +20,7 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping("/register")
-    public ResponseEntity<UserResponse> registerUser(@RequestBody UserRequest userRequest) {
+    public ResponseEntity<UserResponse> registerUser(@Valid @RequestBody UserRequest userRequest) {
         UserEntityJpa register = userService.register(UserMapper.toEntityJpa(userRequest));
         return ResponseEntity.status(HttpStatus.CREATED).body(UserMapper.toUserResponse(register));
     }

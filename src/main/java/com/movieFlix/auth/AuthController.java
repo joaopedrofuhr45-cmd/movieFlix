@@ -3,6 +3,7 @@ package com.movieFlix.auth;
 import com.movieFlix.auth.dto.request.LoginRequest;
 import com.movieFlix.auth.dto.response.LoginResponse;
 import com.movieFlix.user.UserEntityJpa;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -22,7 +23,7 @@ public class AuthController {
     private final JwtService jwtService;
 
     @PostMapping("/login")
-    public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest loginRequest) {
+    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest loginRequest) {
         UsernamePasswordAuthenticationToken credentials =
                 new UsernamePasswordAuthenticationToken(loginRequest.email(), loginRequest.password());
 
