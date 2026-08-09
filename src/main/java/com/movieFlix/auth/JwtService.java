@@ -14,15 +14,14 @@ public class JwtService {
     @Value("${movieFlix.security.secret}")
     private String secret;
 
-
-    public String genereteTOken(UserEntityJpa userEntityJpa){
+    public String generateToken(UserEntityJpa user) {
         Algorithm algorithm = Algorithm.HMAC256(secret);
         return JWT.create()
-                .withSubject(userEntityJpa.getEmail())
-                .withClaim("userId", userEntityJpa.getId())
-                .withClaim("name", userEntityJpa.getName())
-                .withExpiresAt(Instant.now().plusSeconds(86400))
+                .withSubject(user.getEmail())
+                .withClaim("userId", user.getId())
+                .withClaim("name", user.getName())
                 .withIssuedAt(Instant.now())
+                .withExpiresAt(Instant.now().plusSeconds(86400))
                 .withIssuer("Api MovieFlix")
                 .sign(algorithm);
     }

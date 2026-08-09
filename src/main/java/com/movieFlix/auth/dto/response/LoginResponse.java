@@ -1,4 +1,4 @@
-package com.movieFlix.user.dto.response;
+package com.movieFlix.auth.dto.response;
 
 public record LoginResponse(String token) {
 }
