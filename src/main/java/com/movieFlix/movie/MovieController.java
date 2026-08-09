@@ -45,9 +45,8 @@ public class MovieController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<MovieResponse> updateMovie(@Valid
-            @PathVariable Long id,
-            @RequestBody MovieRequest movieRequest) {
+    public ResponseEntity<MovieResponse> updateMovie(@Valid @PathVariable Long id,
+                                                     @Valid @RequestBody MovieRequest movieRequest) {
         MovieEntityJpa movieEntityJpa = MovieMapper.toEntityJpa(movieRequest);
         return movieService.update(id, movieEntityJpa)
                 .map(MovieMapper::toResponse)
@@ -69,7 +68,7 @@ public class MovieController {
     @DeleteMapping("{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         Optional<MovieEntityJpa> byId = movieService.findByID(id);
-        if(byId.isPresent()){
+        if (byId.isPresent()) {
             movieService.delete(id);
             return ResponseEntity.noContent().build();
         }
