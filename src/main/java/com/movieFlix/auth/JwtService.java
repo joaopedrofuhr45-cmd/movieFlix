@@ -25,4 +25,13 @@ public class JwtService {
                 .withIssuer("Api MovieFlix")
                 .sign(algorithm);
     }
+
+    public String validateTokenAndGetEmail(String token) {
+        Algorithm algorithm = Algorithm.HMAC256(secret);
+        return JWT.require(algorithm)
+                .withIssuer("Api MovieFlix")
+                .build()
+                .verify(token)
+                .getSubject();
+    }
 }
