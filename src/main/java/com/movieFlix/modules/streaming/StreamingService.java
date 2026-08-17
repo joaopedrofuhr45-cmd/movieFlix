@@ -1,6 +1,4 @@
-package com.movieFlix.modules.Streaming;
-
-
+package com.movieFlix.modules.streaming;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

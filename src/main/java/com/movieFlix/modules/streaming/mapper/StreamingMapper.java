@@ -1,10 +1,10 @@
-package com.movieFlix.modules.Streaming.mapper;
+package com.movieFlix.modules.streaming.mapper;
 
 
 
-import com.movieFlix.modules.Streaming.EntityJpaStreaming;
-import com.movieFlix.modules.Streaming.dto.request.StreamingRequest;
-import com.movieFlix.modules.Streaming.dto.response.StreamingResponse;
+import com.movieFlix.modules.streaming.EntityJpaStreaming;
+import com.movieFlix.modules.streaming.dto.request.StreamingRequest;
+import com.movieFlix.modules.streaming.dto.response.StreamingResponse;
 import lombok.experimental.UtilityClass;
 
 @UtilityClass

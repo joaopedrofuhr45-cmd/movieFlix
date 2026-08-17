@@ -1,4 +1,4 @@
-package com.movieFlix.modules.Streaming;
+package com.movieFlix.modules.streaming;
 
 
 

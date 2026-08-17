@@ -1,6 +1,6 @@
 package com.movieFlix.modules.movie.persistencia;
 
-import com.movieFlix.modules.Streaming.EntityJpaStreaming;
+import com.movieFlix.modules.streaming.EntityJpaStreaming;
 import com.movieFlix.modules.category.CategoryEntityJpa;
 import lombok.*;
 import jakarta.persistence.*;

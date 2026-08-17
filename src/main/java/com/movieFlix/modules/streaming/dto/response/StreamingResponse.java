@@ -1,4 +1,4 @@
-package com.movieFlix.modules.Streaming.dto.response;
+package com.movieFlix.modules.streaming.dto.response;
 
 import lombok.Builder;
 

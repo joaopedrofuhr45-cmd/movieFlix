@@ -1,7 +1,7 @@
 package com.movieFlix.modules.movie.finders;
 
-import com.movieFlix.modules.Streaming.EntityJpaStreaming;
-import com.movieFlix.modules.Streaming.StreamingJpaRepository;
+import com.movieFlix.modules.streaming.EntityJpaStreaming;
+import com.movieFlix.modules.streaming.StreamingJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

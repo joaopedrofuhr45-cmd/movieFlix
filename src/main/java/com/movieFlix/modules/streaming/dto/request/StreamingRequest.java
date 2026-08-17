@@ -1,4 +1,4 @@
-package com.movieFlix.modules.Streaming.dto.request;
+package com.movieFlix.modules.streaming.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;

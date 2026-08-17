@@ -1,8 +1,8 @@
-package com.movieFlix.modules.Streaming;
+package com.movieFlix.modules.streaming;
 
-import com.movieFlix.modules.Streaming.dto.request.StreamingRequest;
-import com.movieFlix.modules.Streaming.dto.response.StreamingResponse;
-import com.movieFlix.modules.Streaming.mapper.StreamingMapper;
+import com.movieFlix.modules.streaming.dto.request.StreamingRequest;
+import com.movieFlix.modules.streaming.dto.response.StreamingResponse;
+import com.movieFlix.modules.streaming.mapper.StreamingMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

@@ -1,6 +1,6 @@
 package com.movieFlix.modules.movie;
 
-import com.movieFlix.modules.Streaming.EntityJpaStreaming;
+import com.movieFlix.modules.streaming.EntityJpaStreaming;
 import com.movieFlix.modules.category.CategoryEntityJpa;
 import com.movieFlix.modules.movie.finders.FinderCategory;
 import com.movieFlix.modules.movie.finders.FinderStreaming;
