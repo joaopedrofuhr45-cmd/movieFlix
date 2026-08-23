@@ -3,6 +3,7 @@ package com.movieFlix.modules.category;
 import com.movieFlix.modules.category.mapper.CategoryMapper;
 import com.movieFlix.modules.category.dto.Request.CategoryRequest;
 import com.movieFlix.modules.category.dto.Response.CategoryResponse;
+import com.movieFlix.shared.exceptions.ResourceNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -36,9 +37,9 @@ public class CategoryController {
 
     @GetMapping("/{id}")
     public ResponseEntity<CategoryResponse> findById(@PathVariable Long id) {
-       return categoryService.findById(id)
-                .map(category -> ResponseEntity.ok(CategoryMapper.toCategoryResponse(category)))
-                .orElse(ResponseEntity.notFound().build());
+        CategoryEntityJpa category = categoryService.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Categoria não encontrada"));
+        return ResponseEntity.ok(CategoryMapper.toCategoryResponse(category));
     }
 
     @DeleteMapping("{id}")

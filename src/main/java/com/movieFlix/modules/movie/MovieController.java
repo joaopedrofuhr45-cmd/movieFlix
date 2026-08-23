@@ -8,6 +8,7 @@ import com.movieFlix.modules.movie.finders.FinderCategory;
 import com.movieFlix.modules.movie.finders.FinderStreaming;
 import com.movieFlix.modules.movie.mapper.MovieMapper;
 import com.movieFlix.modules.movie.persistencia.MovieEntityJpa;
+import com.movieFlix.shared.exceptions.ResourceNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -40,18 +41,18 @@ public class MovieController {
 
     @GetMapping("/{id}")
     public ResponseEntity<MovieResponse> findById(@PathVariable Long id) {
-        return movieService.findByID(id)
-                .map(movie -> ResponseEntity.ok(MovieMapper.toResponse(movie))).orElse(ResponseEntity.notFound().build());
+        MovieEntityJpa movie = movieService.findByID(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Filme não encontrado"));
+        return ResponseEntity.ok(MovieMapper.toResponse(movie));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<MovieResponse> updateMovie(@Valid @PathVariable Long id,
+    public ResponseEntity<MovieResponse> updateMovie(@PathVariable Long id,
                                                      @Valid @RequestBody MovieRequest movieRequest) {
         MovieEntityJpa movieEntityJpa = MovieMapper.toEntityJpa(movieRequest);
-        return movieService.update(id, movieEntityJpa)
-                .map(MovieMapper::toResponse)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        MovieEntityJpa updated = movieService.update(id, movieEntityJpa)
+                .orElseThrow(() -> new ResourceNotFoundException("Filme não encontrado"));
+        return ResponseEntity.ok(MovieMapper.toResponse(updated));
     }
 
 
@@ -67,13 +68,10 @@ public class MovieController {
 
     @DeleteMapping("{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        Optional<MovieEntityJpa> byId = movieService.findByID(id);
-        if (byId.isPresent()) {
-            movieService.delete(id);
-            return ResponseEntity.noContent().build();
-        }
-        return ResponseEntity.notFound().build();
-
+        movieService.findByID(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Filme não encontrado"));
+        movieService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 
 }

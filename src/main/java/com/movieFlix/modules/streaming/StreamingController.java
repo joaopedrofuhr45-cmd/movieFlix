@@ -3,6 +3,7 @@ package com.movieFlix.modules.streaming;
 import com.movieFlix.modules.streaming.dto.request.StreamingRequest;
 import com.movieFlix.modules.streaming.dto.response.StreamingResponse;
 import com.movieFlix.modules.streaming.mapper.StreamingMapper;
+import com.movieFlix.shared.exceptions.ResourceNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -31,9 +32,9 @@ public class StreamingController {
 
     @GetMapping("/{id}")
     public ResponseEntity<StreamingResponse> findById(@PathVariable Long id) {
-        return streamingService.findById(id)
-                .map(streaming -> ResponseEntity.ok(StreamingMapper.toStreamingResponse(streaming)))
-                .orElse(ResponseEntity.notFound().build());
+        EntityJpaStreaming streaming = streamingService.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Streaming não encontrado"));
+        return ResponseEntity.ok(StreamingMapper.toStreamingResponse(streaming));
     }
 
     @DeleteMapping("/{id}")
